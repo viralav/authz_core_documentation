@@ -1,0 +1,99 @@
+site_name: Authz Core Documentation
+site_description: Internal documentation for the Authz Core policy engine and runtime.
+site_url: https://viralav.github.io/authz-core-documentation/
+docs_dir: './documentation'
+
+theme:
+  name: material
+  features:
+    - navigation.tabs
+    - navigation.sections
+    - navigation.expand
+    - content.code.copy
+  palette:
+    - scheme: default
+      primary: indigo
+      accent: indigo
+
+plugins:
+  - search
+  - mermaid2
+
+nav:
+  - Home: README.md
+  - Architecture:
+      - Overview: architecture/overview.md
+      - Request & Sync Lifecycles: architecture/request-and-sync-lifecycles.md
+      - Policy Flow & Neo4j Model: opa_policy_flow_and_neo4j_model.html
+  - Core Logic:
+      - Domain & Contracts: core/domain-and-contracts.md
+      - Integration & Dependencies: core/integration-and-dependencies.md
+      - Policy Engine & OPA Client: core/policy-engine-and-opa-client.md
+  - Configuration:
+      - Control Plane Overview: config/control-plane-overview.md
+      - Neo4j Schema & Seeding: config/neo4j-schema-and-seeding.md
+      - Repository Service Mixins: config/repository-service-mixins.md
+      - Routes (Read/Write): config/routes-read-write.md
+  - Policy & Rego:
+      - Rego Overview: policy/rego-overview.md
+      - API: policy/rego-api.md
+      - Capabilities: policy/rego-capabilities.md
+      - Rate Limits: policy/rego-rate-limits.md
+      - RBAC: policy/rego-rbac.md
+      - Workflow & Agents: policy/rego-workflow-and-agents.md
+  - Runtime:
+      - HTTP Middleware: runtime/http-middleware.md
+      - Rate Limits & Sessions: runtime/rate-limits-and-sessions.md
+      - Workflow Guards: runtime/workflow-guards.md
+  - Data Paths:
+      - Read Paths: reads-writes/read-paths.md
+      - Write Paths: reads-writes/write-paths.md
+  - Operations:
+      - Observability & Audit: operations/observability-and-audit.md
+      - Reconciliation & Sync: operations/reconciliation-and-sync.md
+      - Troubleshooting: operations/troubleshooting.md
+  - Source Walkthrough:
+      - Introduction: source-walkthrough/README.md
+      - Audit Logger: source-walkthrough/audit-logger.md
+      - Config Graph Edges: source-walkthrough/config-graph-edges.md
+      - Config Repo & Schema: source-walkthrough/config-repo-runtime-schema-seed.md
+      - Config Route Common: source-walkthrough/config-route-common.md
+      - Data Builder: source-walkthrough/data-builder.md
+      - Data Reconciler: source-walkthrough/data-reconciler.md
+      - Domain Context: source-walkthrough/domain-context.md
+      - Integration Bootstrap: source-walkthrough/integration-bootstrap.md
+      - Policy Engine: source-walkthrough/policy-engine.md
+      - Rego Implementation:
+          - API: source-walkthrough/rego-api.md
+          - Capabilities: source-walkthrough/rego-capabilities.md
+          - RBAC: source-walkthrough/rego-rbac.md
+          - Workflow/Agents/Rate: source-walkthrough/rego-workflow-agents-rate.md
+      - Runtime Implementation:
+          - Middleware: source-walkthrough/runtime-middleware.md
+          - Rate Limiter: source-walkthrough/runtime-rate-limiter.md
+          - Workflow Guards: source-walkthrough/runtime-workflow-guard-and-wrapper.md
+      - User Routes: source-walkthrough/user-routes.md
+  - Reference:
+      - Index: reference/README.md
+      - Module Map: reference/01-module-map.md
+      - Core Runtime: reference/02-class-and-method-reference-core-runtime.md
+      - Config Reference: reference/03-class-and-method-reference-config.md
+      - Routes & Identity: reference/04-method-reference-routes-data-identity-audit.md
+      - Contract Models: reference/05-contract-model-reference.md
+      - Rego & Future Work: reference/06-rego-file-reference-and-future-work.md
+  - Appendices:
+      - Endpoint Catalog: appendices/endpoint-catalog.md
+      - File Map: appendices/file-map.md
+
+markdown_extensions:
+  - admonition
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - pymdownx.inlinehilite
+  - pymdownx.snippets
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:mermaid2.fence_mermaid
+  - tables
